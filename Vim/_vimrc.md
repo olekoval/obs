@@ -3,7 +3,7 @@ tags:
   - vim
   - Linux
 ---
-Шлях на DELL: 
+## Шлях на DELL: 
 ```bash
 Oleh.Koval@00-NB-Koval MINGW64 ~
 $ pwd
@@ -13,7 +13,7 @@ $ pwd
 ```bash
 C:\Users\oleh.koval>vim _vimrc
 ```
-
+## Поточний  \_vimrc
 ```vim
 set redrawtime=10000
 syntax on
@@ -40,5 +40,5 @@ augroup PythonSettings
     autocmd FileType python setlocal shiftwidth=4
     autocmd FileType python setlocal softtabstop=4
     autocmd FileType python setlocal expandtab
-a
+augroup END
 ```
