@@ -1,0 +1,19 @@
+# Шаблон pyproject.toml для Poetry 2.x
+# Проєкт: E:\statistic_stata
+# Це НЕ модуль і НЕ пакет — Poetry використовується лише для керування
+# залежностями та віртуальним середовищем (package-mode = false).
+
+[project]
+name = "statistic-stata"
+version = "0.1.0"
+description = "Статистичний аналіз даних Stata"
+requires-python = ">=3.12,<4.0"
+dependencies = []
+
+[tool.poetry]
+package-mode = false
+
+# Секцію [build-system] не додаємо: збирати пакет не потрібно.
+# Групи залежностей (приклад, розкоментуйте за потреби):
+# [tool.poetry.group.dev.dependencies]
+# pytest = "^8.0"
