@@ -66,7 +66,7 @@ def set_cities_options(selected_country):
     Input('cities-radio', 'options')
 )
 def set_cities_value(available_options):
-    return available_options['value']
+    return available_options[0]['value']
 
 # 3. Третій колбек: Виводить кінцевий текстовий результат
 @app.callback(
