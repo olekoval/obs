@@ -77,3 +77,6 @@ def set_cities_value(available_options):
 def set_display_children(selected_country, selected_city):
     return f'{selected_city} є містом у країні {selected_country}.'
 ```
+
+
+Схема взаємодії елементів [[chaine_callback.pdf]]
