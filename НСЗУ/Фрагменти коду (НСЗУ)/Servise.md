@@ -1,12 +1,28 @@
 ```sql
-SELECT CONCAT (a.service_number, ' - ', s.name) AS servise
-  FROM analytics.rds_pmg_events_analytics a
-       LEFT JOIN analytics.ref_pmg_coefficients_services s ON a.service_number = s.service_number
-	   AND s.year=2026 AND s.is_current = 'Y'
-  WHERE a.report_year = 2026
-   AND a.is_correct
-   AND a.packet_number = '6'
-GROUP BY CONCAT (a.service_number, ' - ', s.name)
+WITH latest_services AS (
+    -- 1. Відбираємо по одному найсвіжішому запису для кожного унікального коду послуги (service_number)
+    SELECT DISTINCT ON (service_number)
+           service_number,
+           name,
+           date_from
+      FROM analytics.ref_pmg_coefficients_services
+     WHERE year = 2026
+       AND is_current = 'Y'
+       AND packet_number = '9'
+       AND name IN (
+           'Ендоскопія урологічна/гінекологічна',
+           'Ендоскопія гастроінтестінальна',
+           'Ендоскопія органів дихання та ЛОР-органів'
+       )
+     -- 2. Спочатку групуємо за service_number (обов'язкова вимога DISTINCT ON),
+     --    а всередині кожного коду ставимо найновішу дату date_from на перше місце
+     ORDER BY service_number, date_from DESC
+)
+-- 3. Фінальний вивід: забираємо тільки потрібні поля, відкидаючи службове date_from
+SELECT service_number,
+       name
+  FROM latest_services
+ ORDER BY service_number;
 ```
 
 [[service_AMB_events.pdf]]
