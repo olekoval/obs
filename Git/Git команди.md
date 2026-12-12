@@ -14,5 +14,7 @@ git checkout e5f6g7h
   
   або в один крок 
   git checkout -b назва-гілки
+  нова команда
+  git switch -c 
   ```
   
