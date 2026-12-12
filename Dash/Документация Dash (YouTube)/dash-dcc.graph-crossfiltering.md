@@ -11,7 +11,7 @@ url: https://www.youtube.com/watch?v=ZTygpg6ZnNc
 
 **Властивості dcc.Graph які запускають @callback()**
 
-![[Pasted image 20261209064850.png]]
+![[Pasted image 20261212073527.png]]
 
 ## app_interactions.py
 ВАЖЛИВО у fig передати аргумент custom_data
