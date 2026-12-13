@@ -10,6 +10,7 @@ url: https://www.youtube.com/watch?v=ZTygpg6ZnNc
  
  
 > У ролику розглядається два приклад (нижче два файли python з цього ролика)
+
 **Властивості dcc.Graph які запускають @callback()**
 
 ![[Події виклику на графіку.png]]
@@ -114,6 +115,7 @@ if __name__ == '__main__':
 ```
 
 ## app.crossfilter.py
+[Ролик на YouTube](https://www.youtube.com/watch?v=ZTygpg6ZnNc)
 (03:00)
 ```python
 import dash
