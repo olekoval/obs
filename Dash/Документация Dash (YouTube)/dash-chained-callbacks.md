@@ -81,4 +81,3 @@ def set_display_children(selected_country, selected_city):
 
 Схема взаємодії елементів [[chaine_callback.pdf]]
 
-![[Pasted image 20261208150339.png]]

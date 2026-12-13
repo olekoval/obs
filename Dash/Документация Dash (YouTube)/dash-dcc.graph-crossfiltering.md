@@ -8,11 +8,12 @@ url: https://www.youtube.com/watch?v=ZTygpg6ZnNc
 ---
 
  [[YouTube - Dash]]
-
+> У ролтку розглядається два приклада (нижче два файла python з цього ролика)
 **Властивості dcc.Graph які запускають @callback()**
 
 ![[Події виклику на графіку.png]]
 
+> 
 ## app_interactions.py
 ВАЖЛИВО у fig передати аргумент custom_data
 ```python
