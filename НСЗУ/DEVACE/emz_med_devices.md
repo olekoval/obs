@@ -2,7 +2,7 @@
 
 ```sql
 -- Процедури з медичними виробами за період (чернетка, на даних не перевірена)
--- Припущення: актуальна версія рядка has is_current = 'Y'.
+-- Припущення: актуальна версія рядка має is_current = 'Y'.
 WITH params AS (
     SELECT DATE '2026-12-01' AS d_from,   -- змініть період
            DATE '2027-01-01' AS d_to      -- не включно
@@ -10,7 +10,10 @@ WITH params AS (
 SELECT
     p.id                          AS procedure_id,
     p.status                      AS procedure_status,
-    COALESCE(p.performed_date_time, p.performed_period_start) AS performed_at,
+    COALESCE(p.performed_date_time, p.performed_period_end, p.performed_period_start) AS performed_at,
+    p.performed_period_start,
+    p.performed_period_end,
+    p.primary_source,
     p.code_display_value          AS procedure_name,
     p.managing_organization_display_value AS organization,
     p.patient_id,
@@ -31,8 +34,8 @@ SELECT
 FROM params
 JOIN core.dim_med_procedures p
   ON p.is_current = 'Y'
- AND COALESCE(p.performed_date_time, p.performed_period_start) >= params.d_from
- AND COALESCE(p.performed_date_time, p.performed_period_start) <  params.d_to
+ AND COALESCE(p.performed_date_time, p.performed_period_end, p.performed_period_start) >= params.d_from
+ AND COALESCE(p.performed_date_time, p.performed_period_end, p.performed_period_start) <  params.d_to
 JOIN core.dim_med_procedures_focal_device fd
   ON fd.id = p.id AND fd.is_current = 'Y'
 LEFT JOIN core.dim_med_encounters e
