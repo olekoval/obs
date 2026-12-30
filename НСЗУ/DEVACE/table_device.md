@@ -1,38 +1,16 @@
 
+```sql
+SELECT c.relname AS table_name,
+a.attnum AS position,
+a.attname AS column_name,
+format_type(a.atttypid, a.atttypmod) AS data_type
+FROM pg_catalog.pg_attribute a
+JOIN pg_catalog.pg_class c ON c.oid = a.attrelid
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+WHERE n.nspname = 'core'
+AND c.relname ~ '^dim_med_(device|detected_issues|procedures_focal_device)'
+AND a.attnum > 0
+AND NOT a.attisdropped
+ORDER BY c.relname, a.attnum;
+```
 
-|**Назва таблиці**|**Примітки**|
-|---|---|
-|`core.dim_med_procedures_focal_device`||
-|`core.dim_med_procedures_focal_device_action_coding`||
-|`core.dim_med_procedures_focal_device_manipulated_identifier_type_co`||
-|`core.dim_med_device_associations`||
-|`core.dim_med_device_associations_body_site_coding`||
-|`core.dim_med_device_associations_context_identifier_type_coding`||
-|`core.dim_med_device_associations_device_identifier_type_coding`||
-|`core.dim_med_device_associations_recorder_identifier_type_coding`||
-|`core.dim_med_device_associations_recorder_legal_entity_identifier_t`||
-|`core.dim_med_device_associations_report_origin_coding`||
-|`core.dim_med_device_associations_status_reason_coding`||
-|`core.dim_med_devices`||
-|`core.dim_med_devices_context_identifier_type_coding`||
-|`core.dim_med_devices_definition_identifier_type_coding`||
-|`core.dim_med_devices_identifier`||
-|`core.dim_med_devices_identifier_type_coding`||
-|`core.dim_med_devices_name`||
-|`core.dim_med_devices_parent_identifier_type_coding`||
-|`core.dim_med_devices_property`||
-|`core.dim_med_devices_property_code_coding`||
-|`core.dim_med_devices_recorder_identifier_type_coding`||
-|`core.dim_med_devices_recorder_legal_entity_identifier_type_coding`||
-|`core.dim_med_devices_report_origin_coding`||
-|`core.dim_med_devices_status_reason_coding`||
-|`core.dim_med_devices_type_coding`||
-|`core.dim_med_detected_issues`||
-|`core.dim_med_detected_issues_author_identifier_type_coding`||
-|`core.dim_med_detected_issues_code_coding`||
-|`core.dim_med_detected_issues_encounter_identifier_type_coding`||
-|`core.dim_med_detected_issues_implicated_identifier_type_coding`||
-|`core.dim_med_detected_issues_recorder_identifier_type_coding`||
-|`core.dim_med_detected_issues_recorder_legal_entity_identifier_type_`||
-|`core.dim_med_detected_issues_status_reason_coding`||
-|`core.dim_med_detected_issues_subject_identifier_type_coding`||
