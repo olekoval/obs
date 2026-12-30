@@ -14,3 +14,11 @@ AND NOT a.attisdropped
 ORDER BY c.relname, a.attnum;
 ```
 
+```sql
+SELECT table_name, column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'core'
+AND (table_name IN ('dim_med_procedures', 'dim_med_encounters')
+OR table_name ~ 'patient|person|composition')
+ORDER BY table_name, ordinal_position;
+```
